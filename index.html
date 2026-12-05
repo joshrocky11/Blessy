@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe for 바바 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --blue: #70d5ff;
+  --cyan: #a5eaff;
+  --bg: #030b18;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #eaf8ff;
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 15% 15%, #10395b 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #082b49 0%, transparent 45%),
+    linear-gradient(145deg,#020713,#071a2c,#030b18);
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #8bdfff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #48bfff;
+  animation: float 9s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); opacity:.2; }
+  50% { transform: translateY(-65px); opacity:.9; }
+}
+
+nav {
+  width: min(1100px,92%);
+  margin: 22px auto;
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border: 1px solid #8bdfff25;
+  border-radius: 22px;
+  background: #ffffff0b;
+  backdrop-filter: blur(20px);
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.navlinks button {
+  background: transparent;
+  border: none;
+  color: #b7cddd;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.navlinks button:hover,
+.navlinks button.active {
+  color: white;
+  background: #70d5ff20;
+}
+
+.page {
+  display: none;
+  width: min(1000px,90%);
+  margin: 55px auto;
+  min-height: 70vh;
+  animation: appear .65s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.glass {
+  background: linear-gradient(135deg,#ffffff15,#ffffff05);
+  border: 1px solid #9cddff35;
+  backdrop-filter: blur(22px);
+  border-radius: 28px;
+  box-shadow: 0 15px 60px #0005, inset 0 1px 1px #ffffff20;
+}
+
+.hero {
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 45px 22px;
+}
+
+.small-title {
+  color: var(--blue);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(45px,9vw,90px);
+  line-height: 1.2;
+  color: white;
+  text-shadow: 0 0 35px #53bfff70;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.subtitle {
+  color: #bad0e0;
+  margin: 20px 0 35px;
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+.btn {
+  background: linear-gradient(120deg,#5bbfff,#9ceaff);
+  border: none;
+  color: #061526;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 25px #58c7ff40;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #58c7ff80;
+}
+
+.section-title {
+  font-size: clamp(30px,5vw,45px);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  text-align: center;
+  color: #9bb8cb;
+  margin-bottom: 35px;
+  line-height: 1.8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.photo {
+  padding: 12px;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.photo:hover {
+  transform: translateY(-7px);
+  border-color: #70d5ff90;
+}
+
+.photo img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+  border-radius: 18px;
+}
+
+.wish {
+  text-align: center;
+  margin-top: 35px;
+  padding: 35px 25px;
+  line-height: 2;
+  color: #c9e4f5;
+}
+
+.game-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+}
+
+.game-area {
+  height: 300px;
+  margin: 25px 0;
+  border-radius: 20px;
+  border: 1px solid #65cfff40;
+  background: radial-gradient(ellipse,#123b5c,#061526);
+  position: relative;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+  animation: twinkle .7s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { transform: scale(1.3); filter: drop-shadow(0 0 12px #fff); }
+}
+
+.score {
+  font-size: 20px;
+  color: var(--cyan);
+  margin: 15px;
+}
+
+.message {
+  color: #c8e8fa;
+  line-height: 2;
+  margin: 20px 0;
+}
+
+.final-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 55px 30px;
+  text-align: center;
+}
+
+.final-card h2 {
+  font-size: clamp(35px,7vw,65px);
+  color: var(--cyan);
+  margin: 20px 0;
+}
+
+.heart {
+  font-size: 55px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #66869e;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  nav { justify-content:center; }
+  .navlinks { justify-content:center; }
+  .gallery { grid-template-columns:1fr; }
+  .photo img { height:260px; }
+  .page { margin:35px auto; }
+  .hero { min-height:480px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<nav>
+  <div class="logo">B A B A ✦</div>
+  <div class="navlinks">
+    <button class="active" onclick="showPage(0)">Home</button>
+    <button onclick="showPage(1)">Memories</button>
+    <button onclick="showPage(2)">Play</button>
+    <button onclick="showPage(3)">Surprise</button>
+  </div>
+</nav>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page0">
+  <div class="hero glass">
+    <p class="small-title">A SPECIAL DAY · A SPECIAL PERSON</p>
+    <h1>Happy Birthday<br><span>바바</span> 💙</h1>
+    <p class="subtitle">
+      Some people make ordinary moments beautiful.<br>
+      Today, this little universe is all yours.
+    </p>
+    <button class="btn" onclick="showPage(1)">
+      Enter Your Universe ✦
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page1">
+  <h2 class="section-title">Little Moments ✨</h2>
+  <p class="section-sub">
+    Every picture has a story.<br>
+    And every memory deserves a special place.
+  </p>
+
+  <div class="gallery">
+    <div class="photo glass">
+      <img src="photo1.jpg" alt="Birthday memory 1">
+    </div>
+    <div class="photo glass">
+      <img src="photo2.jpg" alt="Birthday memory 2">
+    </div>
+    <div class="photo glass">
+      <img src="photo3.jpg" alt="Birthday memory 3">
+    </div>
+    <div class="photo glass">
+      <img src="photo4.jpg" alt="Birthday memory 4">
+    </div>
+  </div>
+
+  <div class="wish glass">
+    <h2 style="color:#8edfff;margin-bottom:15px">
+      A Wish For You 💙
+    </h2>
+    May your days be filled with happiness,
+    your dreams find their way to reality,
+    and your life be full of beautiful memories.
+    <br><br>
+    Keep being the wonderful person you are.
+    <br>
+    You deserve all the good things in this universe.
+  </div>
+
+  <div style="text-align:center;margin-top:30px">
+    <button class="btn" onclick="showPage(2)">Let's Play 🎮</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page2">
+  <h2 class="section-title">Catch The Stars ⭐</h2>
+  <p class="section-sub">
+    A tiny birthday challenge made just for you.
+  </p>
+
+  <div class="game-box glass">
+    <h3 style="color:#9ceaff">Your Mission</h3>
+    <p class="message">
+      Catch 10 glowing stars before the timer runs out!
+      Every star brings a little birthday magic.
+    </p>
+
+    <div class="score">
+      Stars: <span id="score">0</span> / 10
+      &nbsp; | &nbsp;
+      Time: <span id="time">20</span>s
+    </div>
+
+    <div class="game-area" id="gameArea">
+      <p style="padding-top:125px;color:#779bb4" id="gameHint">
+        Press Start Game to begin!
+      </p>
+    </div>
+
+    <button class="btn" id="startBtn" onclick="startGame()">
+      Start Game 🚀
+    </button>
+
+    <p class="message" id="gameResult">
+      Ready, 바바? Let's go!
+    </p>
+  </div>
+
+  <div style="text-align:center;margin-top:30px">
+    <button class="btn" onclick="showPage(3)">
+      See Your Surprise 💙
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page3">
+  <div class="final-card glass">
+    <p class="small-title">ONE LAST THING...</p>
+    <div class="heart">💙</div>
+    <h2>Dear 바바</h2>
+
+    <p class="message">
+      Another year, another chapter, and countless
+      beautiful possibilities ahead.
+      <br><br>
+      I hope you always find reasons to smile,
+      courage to follow your dreams,
+      and happiness in even the smallest moments.
+      <br><br>
+      May this year bring you unforgettable
+      adventures and wonderful memories.
+      <br><br>
+      Never stop being you.
+    </p>
+
+    <h3 style="color:#8edfff;margin-top:25px">
+      Happy Birthday! 🎂
+    </h3>
+
+    <p style="color:#779bb4;margin:18px 0">
+      Made with 💙, just for you.
+    </p>
+
+    <button class="btn" onclick="showPage(0)">
+      Relive The Magic ↻
+    </button>
+  </div>
+</section>
+
+<footer>
+  A Little Universe for 바바 · Made with love 💙
+</footer>
+
+<script>
+// Floating particles
+const particles = document.getElementById("particles");
+
+for(let i=0;i<65;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.top=Math.random()*100+"%";
+  p.style.animationDelay=Math.random()*8+"s";
+  p.style.animationDuration=(5+Math.random()*8)+"s";
+  particles.appendChild(p);
+}
+
+// Page navigation
+function showPage(n){
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  document.getElementById("page"+n).classList.add("active");
+
+  document.querySelectorAll(".navlinks button").forEach((b,i)=>{
+    b.classList.toggle("active",i===n);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// Star-catching game
+let score=0;
+let time=20;
+let gameInterval=null;
+let running=false;
+
+const area=document.getElementById("gameArea");
+const scoreText=document.getElementById("score");
+const timeText=document.getElementById("time");
+const result=document.getElementById("gameResult");
+const startBtn=document.getElementById("startBtn");
+
+function spawnStar(){
+  if(!running) return;
+
+  const star=document.createElement("span");
+  star.className="star";
+  star.textContent="⭐";
+
+  star.style.left=Math.random()*85+"%";
+  star.style.top=Math.random()*78+"%";
+
+  star.onclick=()=>{
+    if(!running) return;
+
+    score++;
+    scoreText.textContent=score;
+    star.remove();
+
+    if(score>=10){
+      finishGame(true);
+    }else{
+      spawnStar();
+    }
+  };
+
+  area.appendChild(star);
+}
+
+function startGame(){
+  clearInterval(gameInterval);
+
+  score=0;
+  time=20;
+  running=true;
+
+  scoreText.textContent=score;
+  timeText.textContent=time;
+  result.textContent="Catch those stars, 바바! ✨";
+  startBtn.textContent="Game Running...";
+
+  area.innerHTML="";
+  spawnStar();
+
+  gameInterval=setInterval(()=>{
+    time--;
+    timeText.textContent=time;
+
+    if(time<=0){
+      finishGame(false);
+    }
+  },1000);
+}
+
+function finishGame(won){
+  running=false;
+  clearInterval(gameInterval);
+  area.innerHTML="";
+
+  if(won){
+    result.innerHTML=
+      "🎉 YOU DID IT, 바바!<br>10 stars collected! You unlocked your birthday magic! 💙";
+  }else{
+    result.innerHTML=
+      "Time's up! ⭐ You collected "+score+
+      " stars. Every attempt deserves a celebration!";
+  }
+
+  startBtn.textContent="Play Again ↻";
+}
+</script>
+
+</body>
+</html>
